@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1410">
+  <meta name="description" content="Realidad aumentada sobre el libro de El Mirador y reliquias mayas">
+  <title>El Mirador AR — Reliquias mayas en 3D</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <main class="landing">
+    <header>
+      <h1>El Mirador en RA</h1>
+      <p class="subtitle">Apuntá la cámara a las páginas del libro<br>y vealas cobrar vida en 3D</p>
+    </header>
+
+    <section class="experiences">
+      <a href="ar-explorar.html" class="exp-card"
+        style="border-color: #d4a574; background: linear-gradient(135deg, #3d2e1f, #2a1f15);">
+        <div class="info" style="text-align: center;">
+          <h2 style="font-size: 20px;">🌟 Modo Exploración Libre</h2>
+          <p>La cámara detectará automáticamente CUALQUIER página (La Danta o la Cabeza de Estuco) al instante.</p>
+        </div>
+      </a>
+
+      <a href="ar-cabeza.html" class="exp-card">
+        <img src="assets/images/cabeza_preview.jpg" alt="Cabeza modelada en estuco" class="preview">
+        <div class="info">
+          <h2>Cabeza de Estuco</h2>
+          <p>Página 71 — Cabeza modelada del Grupo La Muerta. Tocá para verla en 3D y rotarla en tus manos.</p>
+        </div>
+      </a>
+
+      <a href="ar-danta.html" class="exp-card">
+        <img src="assets/images/danta_preview.jpg" alt="Pirámide La Danta" class="preview">
+        <div class="info">
+          <h2>La Danta</h2>
+          <p>Página 75 — Reconstrucción 3D de la pirámide. Mirá la estructura completa desde cualquier ángulo.</p>
+        </div>
+      </a>
+    </section>
+
+    <div class="instructions">
+      <strong>Cómo usar:</strong> Imprimí o abrí en pantalla la página correspondiente del PDF. Tocá una experiencia,
+      permití el acceso a la cámara, y apuntá al croquis o foto. El modelo aparecerá flotando sobre la página.
+    </div>
+
+    <footer>
+      Prueba de concepto · WebAR con MindAR.js + Three.js
+    </footer>
+  </main>
+</body>
+
+</html>

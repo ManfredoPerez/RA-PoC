@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Cabeza de Estuco — AR</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- 1) Importmap PRIMERO: define cómo se resuelven los bare specifiers -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- 2) MindAR runtime + compilador para imagen -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+
+  <!-- 3) MindAR Three integration -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"></script>
+</head>
+
+<body>
+  <div id="ar-container" class="ar-container"></div>
+
+  <div class="ar-overlay">
+    <div class="ar-top-bar">
+      <a href="index.html" class="back-btn" aria-label="Volver">←</a>
+      <span class="title-bar">Cabeza de Estuco</span>
+      <button id="audio-btn" class="audio-btn" aria-label="Reproducir audio">🔇</button>
+    </div>
+    <div class="bottom-bar" style="z-index: 40; position: relative;">
+      <button id="reset-btn" class="action-btn" type="button">↺ Reiniciar vista</button>
+      <button id="info-btn" class="action-btn toggle-info-btn" type="button">ℹ️ Info</button>
+    </div>
+  </div>
+
+  <div id="info-panel" class="info-panel">
+    <div class="info-panel-handle"></div>
+    <h2>Cabeza de Estuco</h2>
+    <p>Esta enorme cabeza modelada en estuco fue encontrada en el Grupo La Muerta, cerca de la pirámide de La Danta.
+      Data del período Preclásico Tardío y representa una de las deidades principales del panteón maya temprano.</p>
+    <p>Mide más de 2 metros de altura y conserva rastros de pintura roja original, indicando que toda la estructura
+      debió ser de un color carmesí vibrante.</p>
+  </div>
+
+  <!-- Audio Ambiental -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const audioBtn = document.getElementById('audio-btn');
+    const bgAudio = document.getElementById('bg-audio');
+    let isPlaying = false;
+
+    audioBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        bgAudio.pause();
+        audioBtn.textContent = '🔇';
+      } else {
+        bgAudio.play();
+        audioBtn.textContent = '🔊';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    const infoBtn = document.getElementById('info-btn');
+    const infoPanel = document.getElementById('info-panel');
+    let infoOpen = false;
+
+    infoBtn.addEventListener('click', () => {
+      infoOpen = !infoOpen;
+      if (infoOpen) {
+        infoPanel.classList.add('open');
+      } else {
+        infoPanel.classList.remove('open');
+      }
+    });
+
+    infoPanel.addEventListener('click', () => {
+      infoOpen = false;
+      infoPanel.classList.remove('open');
+    });
+  </script>
+
+  <div id="status" class="status-pill hidden"></div>
+
+  <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <div id="loader-text" class="loader-text">Iniciando...</div>
+    <div id="loader-progress" class="loader-progress"></div>
+    <div class="loader-help">
+      Si es la primera vez, puede tardar 10-20 segundos en preparar el marcador.
+      Las próximas veces será instantáneo.
+    </div>
+  </div>
+
+  <div id="error" class="error-box" style="display:none">
+    <h2>No se pudo iniciar AR</h2>
+    <p id="error-text">Asegurate de permitir el acceso a la cámara.</p>
+    <button id="error-retry" class="btn">Reintentar</button>
+  </div>
+
+  <script type="module">
+    import { startARScene } from './js/ar-scene.js';
+
+    startARScene({
+      title: 'Cabeza de Estuco — AR',
+      markerImage: 'assets/markers/cabeza.jpg',
+      markerKey: 'mind_cabeza_v1',
+      modelUrl: 'assets/models/estuco.glb',
+      modelScale: 0.6,
+      modelOffsetY: 0.1,
+    });
+  </script>
+</body>
+
+</html>
